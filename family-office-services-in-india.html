@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="en">
 <head>
@@ -909,12 +908,12 @@ summary{line-height:1.45}
 .m-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .m-list li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.55;color:var(--text)}
 .m-list svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--gold)}
-.model.m-sfo{background:var(--wine);border-color:var(--wine);border-top-color:var(--gold)}
-.model.m-sfo h3,.model.m-sfo .m-fit,.model.m-sfo .m-list li{color:#fff}
-.model.m-sfo .m-fit{border-bottom-color:rgba(255,255,255,.2)}
-.model.m-sfo .m-ic{background:rgba(255,255,255,.12);color:#fff}
-.model.m-sfo .m-tag{color:#E2C29F}
-.model.m-sfo .m-list svg{color:#E2C29F}
+.model,.model h3,.model .m-fit,.model .m-list li,.model .m-ic,.model .m-tag,.model .m-list svg{transition:background-color .3s,color .3s,border-color .3s,transform .25s,box-shadow .25s}
+.model:hover,.model:focus-within{background:var(--wine);border-color:var(--wine);border-top-color:var(--gold)}
+.model:hover h3,.model:hover .m-fit,.model:hover .m-list li,.model:focus-within h3,.model:focus-within .m-fit,.model:focus-within .m-list li{color:#fff}
+.model:hover .m-fit,.model:focus-within .m-fit{border-bottom-color:rgba(255,255,255,.2)}
+.model:hover .m-ic,.model:focus-within .m-ic{background:rgba(255,255,255,.12);color:#fff}
+.model:hover .m-tag,.model:hover .m-list svg,.model:focus-within .m-tag,.model:focus-within .m-list svg{color:#E2C29F}
 @media (min-width:1181px){.model h3{min-height:2.5em}}
 @media (max-width:1180px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.models{grid-template-columns:1fr;gap:14px}.model{padding:24px 22px}.model h3{font-size:21px}}
@@ -967,6 +966,43 @@ summary{line-height:1.45}
   .closing .inner{align-items:flex-start!important;text-align:left!important}
   .h2,.big{letter-spacing:-.01em}
   .model,.offer{padding:24px 20px}
+}
+
+/* ===== Family office: mobile polish ===== */
+@media (max-width:640px){
+  /* header + hero */
+  .site-header .logo img{height:46px!important;width:auto!important}
+  .site-header .btn{padding:0 18px;min-height:44px;font-size:13.5px}
+  .hero-media img.illus-img{max-width:100%!important;width:100%}
+  .hero h1{font-size:34px!important;line-height:1.14!important}
+  .lg-lead{font-size:17px!important;line-height:1.7!important}
+  /* engagement models: swipe row, like the concerns and news rows */
+  .models{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:4px 20px 12px;scrollbar-width:none;scroll-padding-inline:20px}
+  .models::-webkit-scrollbar{display:none}
+  .model{flex:0 0 84%;scroll-snap-align:start}
+  .model h3{min-height:0}
+  .models-hint{display:flex!important;margin-top:-18px!important}
+  /* offerings: compact two-column grid */
+  .offer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .offer{padding:20px 14px!important;gap:8px!important}
+  .offer h3{font-size:12px!important;letter-spacing:.07em!important;line-height:1.35!important}
+  .offer p{font-size:13px!important;line-height:1.55!important}
+  .offer:last-child:nth-child(odd){grid-column:1/-1}
+  /* testimonials: swipe, no arrows */
+  .tarrows{display:none!important}
+  .thead h2{max-width:none}
+  /* awards: one per row, icon beside text */
+  .award-grid{grid-template-columns:1fr!important;gap:12px!important}
+  .award{display:grid!important;grid-template-columns:52px 1fr;column-gap:16px;align-items:start;text-align:left!important;padding:18px!important}
+  .award .badge{grid-row:1/3;margin:0!important;width:52px!important;height:52px!important}
+  .award h3,.award p{text-align:left!important;margin:0!important}
+  .award h3{margin-bottom:4px!important}
+  /* trust bar: centre the award line like the stats below it */
+  .trustbar .titem:first-child{justify-content:center;text-align:center}
+}
+@media (max-width:380px){
+  .offer-grid{grid-template-columns:1fr!important}
+  .site-header .btn{padding:0 14px;font-size:12.5px}
 }
 </style>
 </head>
@@ -1026,7 +1062,8 @@ summary{line-height:1.45}
         <h2 class="big" id="how-h">A family office that fits your family</h2>
         <p>Four ways to work with us, depending on the size and complexity of your wealth.</p>
       </div>
-      <ul class="models"><li class="model m-mfo"><div class="m-top"><span class="m-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8.5" r="2.6"/><circle cx="16" cy="8.5" r="2.6"/><circle cx="12" cy="6" r="2.2"/><path d="M3 19c0-3 2.2-5 5-5s5 2 5 5M11 19c0-3 2.2-5 5-5s5 2 5 5"/></g></svg></span><span class="m-tag">Shared expertise</span></div><h3>Multi-Family Office</h3><p class="m-fit">INR 50 crore to 2,000 crore</p><ul class="m-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>A dedicated family office team</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>High-touch engagement, one point of contact</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Access to subject matter experts</li></ul></li><li class="model m-sfo"><div class="m-top"><span class="m-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 4l9 6.5"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></g></svg></span><span class="m-tag">Exclusively yours</span></div><h3>Single Family Office</h3><p class="m-fit">INR 2,000 crore and above</p><ul class="m-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>A team that works only for your family</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Fully functional from day one</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>We hire, groom and retain the talent</li></ul></li><li class="model m-bot"><div class="m-top"><span class="m-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6"/><path d="M17.7 3v3.6h-3.6M6.3 21v-3.6h3.6"/><circle cx="12" cy="12" r="2.2"/></g></svg></span><span class="m-tag">Your own office, built with us</span></div><h3>Build-Operate-Transfer</h3><p class="m-fit">For families who want to run it themselves</p><ul class="m-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>We build the office around your values and goals</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>We run it with institutional discipline</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>We hand it over to your own trusted team</li></ul></li><li class="model m-aif"><div class="m-top"><span class="m-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></g></svg></span><span class="m-tag">A regulated structure</span></div><h3>AIF for a Single Family Office</h3><p class="m-fit">For pooling the family’s capital</p><ul class="m-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>A SEBI-regulated fund for the family’s own capital</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Structuring, administration and compliance handled</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Governance built for NextGen and succession</li></ul></li></ul>
+      <ul class="models" aria-label="Engagement models"><li class="model m-mfo"><div class="m-top"><span class="m-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8.5" r="2.6"/><circle cx="16" cy="8.5" r="2.6"/><circle cx="12" cy="6" r="2.2"/><path d="M3 19c0-3 2.2-5 5-5s5 2 5 5M11 19c0-3 2.2-5 5-5s5 2 5 5"/></g></svg></span><span class="m-tag">Shared expertise</span></div><h3>Multi-Family Office</h3><p class="m-fit">INR 50 crore to 2,000 crore</p><ul class="m-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>A dedicated family office team</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>High-touch engagement, one point of contact</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Access to subject matter experts</li></ul></li><li class="model m-sfo"><div class="m-top"><span class="m-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 4l9 6.5"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></g></svg></span><span class="m-tag">Exclusively yours</span></div><h3>Single Family Office</h3><p class="m-fit">INR 2,000 crore and above</p><ul class="m-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>A team that works only for your family</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Fully functional from day one</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>We hire, groom and retain the talent</li></ul></li><li class="model m-bot"><div class="m-top"><span class="m-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6"/><path d="M17.7 3v3.6h-3.6M6.3 21v-3.6h3.6"/><circle cx="12" cy="12" r="2.2"/></g></svg></span><span class="m-tag">Your own office, built with us</span></div><h3>Build-Operate-Transfer</h3><p class="m-fit">For families who want to run it themselves</p><ul class="m-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>We build the office around your values and goals</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>We run it with institutional discipline</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>We hand it over to your own trusted team</li></ul></li><li class="model m-aif"><div class="m-top"><span class="m-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></g></svg></span><span class="m-tag">A regulated structure</span></div><h3>AIF for a Single Family Office</h3><p class="m-fit">For pooling the family’s capital</p><ul class="m-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>A SEBI-regulated fund for the family’s own capital</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Structuring, administration and compliance handled</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Governance built for NextGen and succession</li></ul></li></ul>
+      <p class="swipe-hint models-hint">Swipe for more</p>
       <ul class="promise" aria-label="Our promise">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Fee-only, no conflict of interest</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>One point of contact</li>
@@ -1311,5 +1348,3 @@ document.querySelectorAll('a[href="#consult"]').forEach(function(a){a.addEventLi
 </script>
 </body>
 </html>
-
-</body></html>
